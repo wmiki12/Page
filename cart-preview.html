@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopping Cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f1f7fc] min-h-screen p-6 font-sans">
+
+  <h1 class="text-2xl font-bold text-gray-800 mb-6">Shopping Cart</h1>
+
+  <div id="cartContent" class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <!-- Cart Items -->
+    <div class="lg:col-span-2 bg-white p-6 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Items in your shopping cart</h2>
+
+      <div class="flex items-center border-t pt-4 gap-4" id="cartItem">
+        <img id="previewImage" src="" alt="Product Image" class="w-24 h-24 object-cover rounded border" />
+
+        <div class="flex-1 space-y-1">
+        
+         <p class="font-semibold text-gray-800" id="productName">Comforter with MaxiComfort Medium Reclining Lift Chair Golden Technologies</p>
+         <div id="variationDetails" class="space-y-1 text-sm text-gray-600"></div>
+
+
+          <p id="stockInfo" class="inline-block text-xs font-semibold px-2 py-1 rounded"></p>
+          <p id="shippingInfo" class="text-xs text-gray-500"></p>
+
+          <label class="block text-sm mt-2">Quantity:
+            <input type="number" id="quantityInfo" class="mt-1 w-16 border rounded px-2 py-1 text-sm" min="1" value="1" />
+          </label>
+
+          <button id="removeBtn" class="text-sm text-blue-600 hover:underline mt-1">Remove</button>
+        </div>
+
+        <div class="text-right font-semibold text-gray-700 text-lg" id="priceTag">$0.00</div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="bg-white p-6 rounded shadow space-y-4">
+      <div class="flex justify-between text-gray-600">
+        <span>Subtotal</span>
+        <span id="subtotalPrice">$0.00</span>
+      </div>
+      <div class="border-t"></div>
+      <div class="flex justify-between font-bold text-gray-800 text-lg">
+        <span>Total</span>
+        <span id="totalPrice">$0.00</span>
+      </div>
+
+      <button class="w-full mt-4 border border-blue-700 text-blue-700 font-semibold py-2 rounded hover:bg-blue-50">
+        Update cart
+      </button>
+      <button class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2 rounded">
+        Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const data = JSON.parse(localStorage.getItem("selectedCartItem"));
+
+      if (data) {
+        const unitPrice = 10.99;
+        const quantity = parseInt(data.quantity) || 1;
+        const total = unitPrice * quantity;
+
+        const stockInfo = document.getElementById("stockInfo");
+        const shippingInfo = document.getElementById("shippingInfo");
+
+        // Update image & text
+        document.getElementById("previewImage").src = data.image;
+        document.getElementById("productName").textContent = "Journey So Lite® C2 Ultra Lightweight Wheelchair";
+        document.getElementById("colorInfo").textContent = "Color: " + (data.color || "-");
+        document.getElementById("compressionInfo").textContent = "Compression: " + (data.compression || "-");
+        document.getElementById("sizeInfo").textContent = "Size: " + (data.size || "Medium");
+        document.getElementById("quantityInfo").value = quantity;
+        document.getElementById("priceTag").textContent = `$${total.toFixed(2)}`;
+        document.getElementById("subtotalPrice").textContent = `$${total.toFixed(2)}`;
+        document.getElementById("totalPrice").textContent = `$${total.toFixed(2)}`;
+
+        // Stock & shipping display
+        if (data.color && data.color.toLowerCase() === 'pink') {
+          stockInfo.textContent = "Out of Stock";
+          stockInfo.className = "inline-block text-xs font-semibold px-2 py-1 bg-red-100 text-red-700 rounded-full";
+          shippingInfo.textContent = "No shippment available";
+        } else {
+          stockInfo.textContent = "In Stock";
+          stockInfo.className = "inline-block text-xs font-semibold px-2 py-1 bg-green-100 text-green-700 rounded-full";
+          shippingInfo.textContent = "Shippment inside US";
+        }
+
+        // Remove functionality
+        document.getElementById("removeBtn").addEventListener("click", () => {
+          localStorage.removeItem("selectedCartItem");
+          document.getElementById("cartContent").innerHTML = `
+            <div class="text-center col-span-3 bg-white p-8 rounded shadow">
+              <p class="text-lg font-semibold text-gray-700 mb-4">Your cart is empty.</p>
+              <a href="index.html" class="text-blue-600 hover:underline">Continue Shopping</a>
+            </div>`;
+        });
+      }
+    });
+  </script> -->
+
+  <!-- <script>
+    function handleViewCart() {
+  const color = document.getElementById('variationColorSelect')?.value || 'Brown';
+  const reclinerSize = document.getElementById('cushionSelect')?.value || 'Medium';
+  const weightCapacity = document.getElementById('capacitySelect')?.value || 'Up to 375lbs';
+  const fabric = document.getElementById('fabricSelect')?.value || 'Coffee bean';
+  const quantity = parseInt(document.getElementById('quantityInput')?.value || '1');
+  const image = document.querySelector('img[alt="Main Image"]')?.src || '';
+
+  const finalColor = (color === '' || color === 'Choose One') ? 'Brown' : color;
+  const finalSize = (reclinerSize === '' || reclinerSize === 'Choose One') ? 'Medium' : reclinerSize;
+  const finalCapacity = (weightCapacity === '' || weightCapacity === 'Choose One') ? 'Up to 375lbs' : weightCapacity;
+  const finalFabric = (fabric === '' || fabric === 'Choose One') ? 'Coffee bean' : fabric;
+
+  const stock = (finalColor.toLowerCase() === 'grey') ? 'Out of Stock' : 'In Stock';
+  const shipping = (finalColor.toLowerCase() === 'grey') ? 'No shippment available' : 'Ships in 1–2 Business Days';
+
+  const cartItem = {
+    image,
+    color: finalColor,
+    reclinerSize: finalSize,
+    weightCapacity: finalCapacity,
+    fabric: finalFabric,
+    quantity,
+    stock,
+    shipping,
+    price: 695.00
+  };
+
+  localStorage.setItem('selectedCartItem', JSON.stringify(cartItem));
+  window.location.href = 'cart-preview.html';
+}
+
+  </script> -->
+  <script src="script.js"></script>
+</body>
+</html>

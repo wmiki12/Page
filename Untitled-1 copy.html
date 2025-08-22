@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Comforter with MaxiComfort Medium Reclining Lift Chair Golden Technologies </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+</head>
+<body class=" relative bg-[#f6f3ef] font-sans p-6 overflow-x-visible">
+  <div class="max-w-7xl mx-auto bg-white rounded-lg shadow-md p-6 flex flex-col lg:flex-row gap-10">
+    
+    <div x-data="{
+      images: [
+        'img/Chair (1).webp',
+        'img/Chair (2).webp',
+        'img/Chair (3).webp',
+        'img/Chair (4).webp',
+        'img/Chair (5).webp',
+ 
+       
+      ],
+      currentIndex: 0,
+      next() {
+        this.currentIndex = (this.currentIndex + 1) % this.images.length;
+      },
+      prev() {
+        this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+      },
+      setImage(index) {
+        this.currentIndex = index;
+      }
+    }" class="flex flex-col lg:w-1/2 items-center">
+      
+    
+      <div class="mb-4">
+        <img :src="images[currentIndex]" alt="Main Image" class="w-[400px] h-[300px] object-cover rounded shadow" />
+      </div>
+    
+      <!-- Navigation Buttons -->
+      <div class="flex gap-4 mb-4">
+        <button @click="prev" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded text-sm"> < </button>
+        <button @click="next" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded text-sm"> > </button>
+      </div>
+    
+ 
+      <div class="flex gap-2 overflow-x-auto px-2">
+        <template x-for="(img, index) in images" :key="index">
+          <img
+            :src="img"
+            @click="setImage(index)"
+            :class="{
+              'ring-2 ring-indigo-500': currentIndex === index,
+              'opacity-70 hover:opacity-100 cursor-pointer': true
+            }"
+            class="w-[80px] h-[80px] object-cover rounded transition"
+            alt="Thumbnail"
+          />
+        </template>
+      </div>
+    </div>
+    
+  
+    <!-- Product Details -->
+    <div class="lg:w-1/2">
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">  Comforter with MaxiComfort Medium Reclining Lift Chair Golden Technologies</h1>
+      <div class="flex items-center gap-2 text-sm text-gray-600 mb-3">
+        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Stock Available</span>
+
+        <a href="#reviews" class="text-blue-600 underline">Reviews</a>
+        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full"> To be Shipped inside US</span>
+      </div>
+      <!-- <p class="text-orange-700 font-semibold mb-4">Limited Time Free White Glove Delivery! A power elevating seat that raises you up 12” in just 11 seconds!</p> -->
+      
+      <p class="text-lg font-medium text-gray-700 mb-1">Pride <span class="text-sm text-gray-500">(Model No. PR535-MED)</span></p>
+      <a href="#overview" class="text-blue-600 text-sm underline mb-4 inline-block">Product Overview</a>
+     <!-- <a href="#variations" class="text-blue-600 text-sm underline mb-4 inline-block">View Variations</a>  -->
+      
+     <!-- <a href="javascript:void(0)" onclick="toggleVariationPanel()" class="text-blue-600 text-sm underline mb-4 inline-block">Add to Cart</a> -->
+
+     <div class="text-4xl font-bold text-gray-900 mb-1">$1728.00 <span class="text-sm line-through text-gray-400 ml-2">$1728.00</span></div>
+      <p class="text-sm text-gray-500 mb-4">As low as $352.00/mo <span class="text-blue-600 font-medium">with Paypal</span></p>
+
+      <!-- needs to change the button into a link and work on styling -->
+      <!-- <button href="#customize" class="w-full bg-orange-600 text-white py-3 rounded hover:bg-orange-700 text-lg font-semibold mb-6">CUSTOMIZE</button> -->
+<!-- ---------------------View VAriation with toggle---------------------------- -->
+      <!-- <a href="javascript:void(0)" 
+   onclick="openVariationPanel()" 
+   id="viewVariationsBtn"
+   class="w-full block text-center bg-orange-600 text-white py-3 rounded hover:bg-orange-700 text-lg font-semibold mb-6 transition duration-300 ease-in-out">
+  View Variations
+</a> -->
+
+<a href="#variationSection"
+   onclick="scrollToVariationSection()"
+   id="viewVariationsBtn"
+   class="w-full block text-center bg-blue-500 text-white py-3 rounded hover:bg-orange-700 text-lg font-semibold mb-6 transition duration-300 ease-in-out">
+  Add to Cart
+</a>
+
+      <div id="features" class="space-y-2 text-sm text-gray-700 mb-6">
+        <p class="cursor-pointer" onclick="toggleIcon(this)">
+          <span class="icon">✅</span>Two Positions
+        </p>
+        <p class="cursor-pointer" onclick="toggleIcon(this)">
+          <span class="icon">✅</span> Weight Capacity Up to 375lbs
+        </p>
+        <p class="cursor-pointer" onclick="toggleIcon(this)">
+          <span class="icon">✅</span> Extra Feature Massage and Heat 
+        </p>
+        <p class="cursor-pointer" onclick="toggleIcon(this)">
+          <span class="icon">✅</span>Available for Online Order
+        </p>
+        <p class="cursor-pointer" onclick="toggleIcon(this)">
+          <span class="icon">✅</span> Available for store pickup
+        </p>
+
+        
+      </div>
+     
+
+      <div class="grid grid-cols-3 gap-4 text-center text-xs text-gray-700 mb-6">
+        <div>
+          <img src="icon-quickship.png" alt="Quick Ship" class="mx-auto w-6 h-6 mb-1">
+          Quick-Ship Available
+        </div>
+        
+        <div>
+          <img src="icon-price-match.png" alt="Match" class="mx-auto w-6 h-6 mb-1">
+          Price Match Guarantee
+        </div>
+      </div>
+
+   <div class="grid grid-cols-4 gap-4 text-center text-xs text-gray-700 mb-6 mt-4 flex items-center gap-4">
+  <img src="img/paypal.webp" alt="PayPal" class="h-10">
+  <img src="img/mastercard.webp" alt="Mastercard" class="h-10">
+  <img src="img/visa.webp" alt="Visacard" class="h-10">
+  <img src="img/affirm.webp" alt="Affirm" class="h-10">
+ </div>
+</div>
+    
+  </div>
+ <div id="variationPanel" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-lg transform translate-x-full transition-transform duration-300 z-50 overflow-auto">
+  <div class="flex justify-between items-center p-4 border-b">
+    <h2 class="text-xl font-semibold text-gray-800">Product Variations</h2>
+    <button onclick="toggleVariationPanel()" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+  </div>
+
+
+   <div class="p-4 border-t space-y-4">
+ 
+
+  <!-- Quantity -->
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+    <input type="number" id="quantityInput" class="w-full border rounded px-3 py-2" min="1" value="1"/>
+  </div>
+
+  <!-- Add to Cart Button -->
+  <button onclick="addToCart()" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 font-semibold">
+    Add to Cart
+  </button>
+</div>
+
+</div>
+
+ <!-- Content Section -->
+<div class="max-w-7xl mx-auto mt-8 flex flex-col lg:flex-row gap-8">
+
+ 
+  <div class="lg:w-[65%] w-full bg-white p-6 rounded-lg shadow" x-data="{ activeTab: 'overview' }">
+    
+     <div class="flex border-b text-sm font-medium text-gray-700">
+      <button @click="activeTab = 'overview'" :class="activeTab === 'overview' ? 'border-b-2 border-gray-800' : ''" class="py-2 px-4 hover:text-indigo-600">OVERVIEW</button>
+      <button @click="activeTab = 'specs'" :class="activeTab === 'specs' ? 'border-b-2 border-gray-800' : ''" class="py-2 px-4 hover:text-indigo-600">SPECS</button>
+      <button id="reviews" @click="activeTab = 'reviews'" :class="activeTab === 'reviews' ? 'border-b-2 border-gray-800' : ''" class="py-2 px-4 hover:text-indigo-600">REVIEWS</button>
+      <button @click="activeTab = 'warranty'" :class="activeTab === 'warranty' ? 'border-b-2 border-gray-800' : ''" class="py-2 px-4 hover:text-indigo-600">WARRANTY</button>
+      <button @click="activeTab = 'returns'" :class="activeTab === 'returns' ? 'border-b-2 border-gray-800' : ''" class="py-2 px-4 hover:text-indigo-600">RETURNS</button>
+      <button @click="activeTab = 'returns'" :class="activeTab === 'returns' ? 'border-b-2 border-gray-800' : ''" class="py-2 px-4 hover:text-indigo-600">Docs</button>
+
+    </div>
+ 
+    <div class="mt-6 text-sm text-gray-700 leading-relaxed">
+       <div x-show="activeTab === 'overview'">
+        <h2 class="text-lg font-semibold text-gray-800 mb-2">Overview</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio dolores alias ad incidunt, eos esse suscipit iure deleniti reiciendis maxime exercitationem tempora eligendi vel amet quis quod perspiciatis quae nihil.
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus, dolor a culpa asperiores nobis vitae tenetur nesciunt molestias iusto, perferendis accusantium, doloribus cum? Nostrum asperiores pariatur fugiat perferendis quas vel.  
+        </p>
+      </div>
+
+       <div x-show="activeTab === 'specs'">
+        <h2 class="text-lg font-semibold text-gray-800 mb-2">Key Specs</h2>
+        <ul class="list-disc list-inside space-y-1">
+          <li>Drive Range: 16.80 miles</li>
+          <li>Top Speed: 4.00 mph</li>
+          <li>Heaviest Piece: 205.5 lbs.</li>
+          <li>Turning Radius: 24.25”</li>
+          <li>Weight Capacity: 300 lbs.</li>
+          <li>Weight: 231 lbs.</li>
+        </ul>
+      </div>
+    <div x-show="activeTab === 'reviews'">
+        <h2 class="text-lg font-semibold text-gray-800 mb-2">Customer Reviews</h2>
+        <p>⭐️⭐️⭐️⭐️☆ (4.4/5) based on 123 reviews.</p>
+        <p>Most users report increased confidence and mobility...</p>
+      </div> 
+
+       <div x-show="activeTab === 'warranty'">
+        <h2 class="text-lg font-semibold text-gray-800 mb-2">Warranty</h2>
+        <p>This product includes a 5-Year Limited Warranty...</p>
+      </div>
+ 
+      <div x-show="activeTab === 'returns'">
+        <h2 class="text-lg font-semibold text-gray-800 mb-2">Returns</h2>
+        <p>Return policy allows for returns within 30 days...</p>
+      </div>
+    </div>
+  </div>
+
+     <div id="imagePreviewPopup" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden z-50 flex justify-center items-center bg-white p-4 rounded-lg shadow-lg border border-gray-200">
+
+  <img id="variationImagePreview" src="img/Journey (1).webp" alt="Preview" class="w-[200px] h-[200px] object-cover rounded border-4 border-blue-400 shadow" />
+</div>
+
+
+    <div id="variationSection" class="lg:w-[35%] w-full bg-white p-6 rounded-lg shadow space-y-4">
+
+      <div class="flex justify-between items-center">
+  <h2 class="text-lg font-semibold">Variation</h2>
+   <button onclick="handleViewCart()" class="text-sm text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded transition">
+  🛒 View Cart
+</button>
+</div>
+       <div>
+      <label class="text-sm font-medium text-gray-700 block mb-1">Color</label> 
+        <select id="variationColorSelect" class="w-full border rounded px-3 py-2 text-sm">
+        <option value="">Choose One</option>
+        <option value="Black">Black</option>
+        <option value="Red">Red</option>
+        <option value="Grey">Grey</option>
+        <option value="Brown">Brown</option>
+        </select>
+    </div>
+
+   <div>
+    <label class="text-sm font-medium text-gray-700 block mb-1">Chair Recliner Size </label>
+     <select id="cushionSelect" class="w-full border rounded px-3 py-2 text-sm">
+        <option>Choose One</option>
+         <option>Medium</option>
+          <option>Large</option>
+          <option>Tall</option>
+     </select>
+    </div>
+    
+    <div>
+      <label class="text-sm font-medium text-gray-700 block mb-1">Weight Capacity</label>
+      <select id="capacitySelect" class="w-full border rounded px-3 py-2 text-sm">
+        <option>Choose One</option>
+         <option>Up to 375lbs</option>
+         <option>Up to 300lbs</option>
+         <option>Up to 500lbs</option>
+         <option>Up to 700lbs</option>
+      </select>
+    </div>
+    <div>
+      <label class="text-sm font-medium text-gray-700 block mb-1">Fabric Options</label>
+      <select id="fabricSelect" class="w-full border rounded px-3 py-2 text-sm">
+        <option>Choose One</option>
+         <option>Sand storm</option>
+         <option>Coffe bean</option>
+         <option>Bittersweet</option>
+         <option>Carbon</option>
+      </select>
+    </div>
+ </div>
+
+  <script>
+    function changeImage(imgPath) {
+      document.getElementById('mainImage').src = imgPath;
+    }
+     function toggleVariationPanel() {
+    const panel = document.getElementById("variationPanel");
+    panel.classList.toggle("translate-x-full");
+    panel.classList.toggle("translate-x-0");
+  }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
